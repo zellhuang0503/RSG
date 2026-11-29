@@ -29,6 +29,8 @@ if (process.env.SITE_URL) site.siteUrl = process.env.SITE_URL.replace(/\/$/, "")
 if (process.env.BASE_PATH !== undefined) site.basePath = process.env.BASE_PATH;
 const BASE = site.basePath.replace(/\/$/, "");
 const ABS = (p) => site.siteUrl + p;
+// 官網首頁。子網域模式下 siteUrl 會變成 ask.rsg.com.tw，「回到官網」不能用它，否則會連回問答站自己。
+const MAIN = site.organization.url.replace(/\/$/, "") + "/";
 
 // ---------- front matter（極簡 YAML 子集：純量、字串陣列、物件陣列）----------
 function parseFrontMatter(raw) {
@@ -191,7 +193,7 @@ function pageJsonLd(p) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: site.organization.alternateName, item: site.siteUrl + "/" },
+          { "@type": "ListItem", position: 1, name: site.organization.alternateName, item: MAIN },
           { "@type": "ListItem", position: 2, name: site.sectionTitle, item: ABS(`${BASE}/`) },
           { "@type": "ListItem", position: 3, name: p.title, item: url },
         ],
@@ -250,7 +252,7 @@ ${mdAlt ? `<link rel="alternate" type="text/markdown" href="${mdAlt}">` : ""}
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="${site.siteUrl}/">${esc(site.organization.alternateName)}</a>
+  <a class="brand" href="${MAIN}">${esc(site.organization.alternateName)}</a>
   <nav><a href="${BASE}/">${esc(site.sectionTitle)}</a></nav>
 </header>
 <main class="wrap">
@@ -258,7 +260,7 @@ ${body}
 </main>
 <footer class="site-footer">
   <p>${esc(site.publisherNote)}</p>
-  <p><a href="${site.siteUrl}/">回到關係花園官網</a> · <a href="${BASE}/">學習指南首頁</a></p>
+  <p><a href="${MAIN}">回到關係花園官網</a> · <a href="${BASE}/">學習指南首頁</a></p>
 </footer>
 </body>
 </html>`;
@@ -268,7 +270,7 @@ function renderPage(p, all) {
   const url = ABS(`${BASE}/${p.slug}/`);
   const related = p.related.map((s) => all.find((x) => x.slug === s)).filter(Boolean);
   const body = `
-<nav class="crumbs" aria-label="breadcrumb"><a href="${site.siteUrl}/">關係花園</a> › <a href="${BASE}/">${esc(site.sectionTitle)}</a> › <span>${esc(CATEGORY_LABEL[p.category] || p.category)}</span></nav>
+<nav class="crumbs" aria-label="breadcrumb"><a href="${MAIN}">關係花園</a> › <a href="${BASE}/">${esc(site.sectionTitle)}</a> › <span>${esc(CATEGORY_LABEL[p.category] || p.category)}</span></nav>
 <article>
   <h1>${esc(p.title)}</h1>
   <p class="meta">更新於 ${esc(p.updated)}${p.status !== "approved" ? ` · <span class="badge">${p.status.toUpperCase()}（未定稿）</span>` : ""}</p>
