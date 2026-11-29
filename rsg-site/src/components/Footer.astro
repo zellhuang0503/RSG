@@ -18,7 +18,6 @@ const [postalCode, ...addressParts] = site.address.split(' ');
       <ul class="contact">
         <li>{postalCode}<br />{addressParts.join(' ')}</li>
         <li>Mail：<a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li>LINE：<a href="https://line.me/R/ti/p/@rsg.garden">{site.line}</a></li>
         <li>電話：<a href={`tel:${site.phone.replace(/-/g, '')}`}>{site.phone}</a></li>
         <li>傳真：{site.fax}</li>
       </ul>
