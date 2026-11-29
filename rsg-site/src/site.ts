@@ -87,7 +87,6 @@ export const site = {
   company: '如是管理顧問股份有限公司',
   address: '10673 台北市大安區羅斯福路4段119巷34號4樓',
   email: 'Garden@rsg.com.tw',
-  line: 'rsg.garden',
   phone: '02-2735-5500',
   fax: '02-2735-5288',
   tagline: '落在地球 — 好好做人，好好生活',
@@ -102,9 +101,8 @@ export const site = {
   ],
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/rsg.garden/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/rsg.garden/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/relationship.garden/' },
     { label: 'YouTube', href: 'https://www.youtube.com/@relationship_garden' },
-    { label: 'LINE', href: 'https://line.me/R/ti/p/@rsg.garden' },
   ],
   postsPerPage: 12,
   // 首頁顯示幾篇最新文章、幾場即將舉辦的活動
