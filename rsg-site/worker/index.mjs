@@ -1,6 +1,7 @@
 import { CONSENT_VERSION, OFFICE_EMAIL, escapeHtml, validateRegistration, sessionStatus, upcomingSessions, mailPayload, renderRegistration, registrationCourseAtPath, mergeRegistrationEvents } from '../src/lib/registration.mjs';
 import { eventRange } from '../src/lib/calendar.mjs';
 import { handleFlora } from './flora.mjs';
+import { syncCalendarSheet, getSheetNotices, getSyncStatus } from './calendar-sheet.mjs';
 import seedSessions from '../src/data/registration-sessions.json' with { type: 'json' };
 
 const json = (body, status=200) => Response.json(body, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff', 'X-Robots-Tag':'noindex'}});
@@ -141,6 +142,7 @@ export default {
         if (!courseId || !/^\d+$/.test(courseId)) return fail('缺少課程代碼。');
         return json({sessions:upcomingSessions(await getSessions(env,courseId)), mode:modeFor(env,request)});
       }
+      if (path==='/api/calendar/sync-status' && request.method==='GET') return json(await getSyncStatus(env) || {ok:false,message:'同步功能尚未啟用'});
       if (path.startsWith('/api/')) return fail('找不到此功能。',404);
       const asset=await env.ASSETS.fetch(request);
       if (!asset.headers.get('content-type')?.includes('text/html')) return asset;
@@ -155,11 +157,12 @@ export default {
       if (path==='/events' || path==='/events.html') {
         const sessions=await getSessions(env);
         if (!env.REGISTRATIONS_DB) return asset;
+        const notices=await getSheetNotices(env);
         let buffer='', events=[];
         const rewriter=new HTMLRewriter().on('[data-events]',{text(chunk){
           buffer+=chunk.text;
           if (!chunk.lastInTextNode) {chunk.remove();return;}
-          events=mergeRegistrationEvents(JSON.parse(buffer),sessions);
+          events=mergeRegistrationEvents(notices ?? JSON.parse(buffer),sessions);
           chunk.replace(JSON.stringify(events).replace(/</g,'\\u003c'),{html:true});
         }}).on('.calendar-fallback',{element(el){
           el.setInnerContent(`<h2>即將舉辦的課程</h2><p>開啟 JavaScript 可使用月曆與月份切換。</p><ul>${events.map(e=>`<li><time datetime="${e.start}">${escapeHtml(eventRange(e))}</time>　${e.href?`<a href="${escapeHtml(e.href)}">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)}</li>`).join('')}</ul>`,{html:true});
@@ -173,8 +176,10 @@ export default {
       return new Response('報名服務暫時忙碌，請稍後重試或聯絡 Garden@rsg.com.tw。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
     }
   },
-  async scheduled(_event,env,ctx) {
+  async scheduled(event,env,ctx) {
     ctx.waitUntil(drainNotifications(env));
+    // 每 10 分鐘讀一次課程行事曆試算表（cron 每 2 分鐘觸發）。
+    if (new Date(event?.scheduledTime ?? Date.now()).getUTCMinutes() % 10 === 0) ctx.waitUntil(syncCalendarSheet(env).catch(()=>{}));
     if (env.REGISTRATIONS_DB) ctx.waitUntil(env.REGISTRATIONS_DB.prepare('DELETE FROM registration_rate_limits WHERE expires_at < ?').bind(Date.now()).run());
   },
 };
