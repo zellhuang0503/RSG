@@ -18,7 +18,7 @@
 ## Google 試算表自動同步（2026-11-30 起）
 
 - 試算表：[關係花園｜官網課程行事曆](https://docs.google.com/spreadsheets/d/1zO1wE0sP1HTM5wUskQIZ1YVxeP_6y9DeUk_yyJsVwT8/edit)。須設定「知道連結的任何人可檢視」，Worker 才讀得到；內部備註欄也會被看到，不要寫個資。
-- Worker 每 10 分鐘讀 `CALENDAR_SHEET_CSV_URL`（`worker/calendar-sheet.mjs`）。同步狀態：`https://rsg.com.tw/api/calendar/sync-status`，會列出哪一列要修。
+- Worker 每 10 分鐘讀 `CALENDAR_SHEET_CSV_URL`（CSV 匯出，`gid=1512966004` 是「課程日期」分頁的編號，不是 0；gid 錯會回 400）（`worker/calendar-sheet.mjs`）。同步狀態：`https://rsg.com.tw/api/calendar/sync-status`，會列出哪一列要修。
 - 「開放報名＝否」：只在行事曆顯示日期（企業外訓、大馬場次）。成功同步一次後，行事曆的公告改以試算表為準，不再讀 `content/events`。
 - 「開放報名＝是」：課程名稱需與官網課程頁同名（`registration-courses.json`），會建立／更新 D1 期別（id `rsg-<課程代碼>-<開始日>`），課程頁期別表、報名表、行事曆同步更新。從試算表刪掉的列改為取消，不會刪資料；用 migration 建的期別不受影響。
 - 任何一列有錯整批不套用，保留上次成功的資料。

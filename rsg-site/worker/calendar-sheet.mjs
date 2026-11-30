@@ -120,7 +120,7 @@ export async function syncCalendarSheet(env, fetcher = fetch, now = new Date()) 
   const at = now.getTime();
   let csv;
   try {
-    const response = await fetcher(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    const response = await fetcher(url, { redirect: 'follow', headers: { 'User-Agent': 'rsg-calendar-sync/1.0', Accept: 'text/csv' }, signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(`http_${response.status}`);
     csv = await response.text();
   } catch (error) {
