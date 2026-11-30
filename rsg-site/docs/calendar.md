@@ -8,3 +8,9 @@
 - 手機保持可橫向滑動的月曆，可切換日期清單。日期清單依本月篩選，不恢復舊資訊卡片或歷史年份區塊。
 - 無 JavaScript 時提供建置當下尚未結束的純文字日期清單；自動到期篩選需要 JavaScript。歷史活動內容頁仍保留原網址。
 - 驗證：`node --test tests/calendar.test.mjs`（在 rsg-site 執行），再 `npm run build`。
+
+## 新增課程（新站沒有 WordPress 後台）
+
+- 2026-10-09 切換新站後，舊 WordPress「活動」後台新增的資料不會再出現在官網；內容只匯出到 2026-08-13 為止。新課程一律在這裡新增。
+- 可在本站報名的課程：加入 `src/data/registration-sessions.json`，並新增一支 `migrations/` 寫入 D1。
+- 不在本站報名的日期公告（企業外訓、標題含「(大馬)」的馬來西亞場次）：新增一個 `content/events/*.md`（可複製 `生命專車工作坊-54-大馬.md`），月曆只顯示日期、不連結。
