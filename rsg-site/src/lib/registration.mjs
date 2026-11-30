@@ -32,12 +32,15 @@ export function registrationEvents(sessions, now = new Date()) {
   })));
 }
 
+// 企業外訓與馬來西亞（大馬）場次不在本站報名：月曆只顯示日期，不連到空白活動頁。
+export const isNoticeOnly = event => event.title === '企業外訓' || /[（(]\s*大馬\s*[）)]/.test(event.title);
+
 // Static calendar and Worker response share the same mapping; a cancelled or
 // removed session must never reappear via the old WordPress event.
 export function mergeRegistrationEvents(events, sessions, now=new Date()) {
   const replaced = new Set([...seedSessions,...sessions].flatMap(s => [s.legacyEventPath,`${s.coursePath}#course-registration`]).filter(Boolean));
   const normalized = href => { try { return decodeURI(href); } catch { return href; } };
-  const legacy = events.filter(e => e && !replaced.has(normalized(e.href))).map(e => e.title === '企業外訓' ? {...e,href:'',noticeOnly:true} : e);
+  const legacy = events.filter(e => e && !replaced.has(normalized(e.href))).map(e => isNoticeOnly(e) ? {...e,href:'',noticeOnly:true} : e);
   return visibleEvents([...legacy,...registrationEvents(sessions,now)],now);
 }
 
