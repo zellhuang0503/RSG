@@ -195,10 +195,10 @@ test('Malaysia sessions are date notices without a registration link',()=>{
   const now=new Date('2026-11-30T12:00:00+08:00');
   const legacy=[
     calendarEvent({title:'生命專車工作坊 #54 (大馬)',href:'/events/生命專車工作坊-54-大馬',start:'2026-12-12 00:00:00',end:'2026-12-14 23:59:59',allDay:true}),
-    calendarEvent({title:'觀照清理工作坊 #2 (大馬)',href:'/events/觀照清理工作坊-2-大馬',start:'2026-12-15 00:00:00',end:'2026-12-16 23:59:59',allDay:true}),
+    calendarEvent({title:'意識能量工作坊 #2 (大馬)',href:'/events/觀照清理工作坊-2-大馬',start:'2026-12-15 00:00:00',end:'2026-12-16 23:59:59',allDay:true}),
   ];
   const events=mergeRegistrationEvents(legacy,seedSessions,now);
-  for(const title of ['生命專車工作坊 #54 (大馬)','觀照清理工作坊 #2 (大馬)']){
+  for(const title of ['生命專車工作坊 #54 (大馬)','意識能量工作坊 #2 (大馬)']){
     const e=events.find(x=>x.title===title);
     assert.ok(e); assert.equal(e.href,''); assert.equal(e.noticeOnly,true);
   }

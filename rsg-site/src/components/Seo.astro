@@ -47,7 +47,7 @@ const organization = {
   description: org.description,
   areaServed: org.areaServed,
   sameAs: org.sameAs,
-  founder: org.founders.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.jobTitle, url: f.url })),
+  founder: org.founders.map((f) => ({ '@type': 'Person', name: f.name, ...('alternateName' in f && f.alternateName ? { alternateName: f.alternateName } : {}), jobTitle: f.jobTitle, url: f.url })),
 };
 
 const website = {
