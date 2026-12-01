@@ -26,9 +26,9 @@ template: "100-width.php"
 
 《系統排列》的心靈工程，直達議題的核心、深具洞察與穿透力，
 
-有效且迅速地從 “根源處“ 著手，
+從 “根源處“ 著手，
 
-為生命與生活帶來深度&快速的轉變。
+為生命與生活帶來深度的轉變。
 
 [More](https://www.youtube.com/watch?v=GzuOBKAA3KU)
 

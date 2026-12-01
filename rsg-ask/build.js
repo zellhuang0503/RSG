@@ -158,7 +158,7 @@ function orgJsonLd() {
     description: o.description,
     areaServed: o.areaServed,
     sameAs: o.sameAs,
-    founder: o.founders.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.jobTitle, url: p.url })),
+    founder: o.founders.map((p) => ({ "@type": "Person", name: p.name, ...(p.alternateName ? { alternateName: p.alternateName } : {}), jobTitle: p.jobTitle, url: p.url })),
   };
 }
 function pageJsonLd(p) {
