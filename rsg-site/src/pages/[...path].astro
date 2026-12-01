@@ -9,7 +9,7 @@ import NativeRegistration from '../components/NativeRegistration.astro';
 import Faq from '../components/Faq.astro';
 import { registrationCourseAtPath } from '../lib/registration.mjs';
 import { getRoutable, routeOf, formatDate, formatDateTime, summaryOf, termHref, toIso, type AnyEntry } from '../lib/content';
-import { site } from '../site';
+import { site, org } from '../site';
 
 export async function getStaticPaths() {
   const entries = await getRoutable();
@@ -72,6 +72,22 @@ if (d.faq.length > 0) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  });
+}
+// 講師頁 → ProfilePage＋Person，讓搜尋引擎與 AI 知道這一頁在介紹哪位老師
+const teacher = org.founders.find((f) => f.url === new URL(path, site.url).href);
+if (teacher) {
+  jsonLd.push({
+    '@type': 'ProfilePage',
+    url: teacher.url,
+    mainEntity: {
+      '@type': 'Person',
+      name: teacher.name,
+      ...('alternateName' in teacher && teacher.alternateName ? { alternateName: teacher.alternateName } : {}),
+      jobTitle: teacher.jobTitle,
+      url: teacher.url,
+      worksFor: { '@id': `${site.url}/#organization` },
+    },
   });
 }
 

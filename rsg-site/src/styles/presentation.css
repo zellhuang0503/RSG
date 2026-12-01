@@ -248,3 +248,11 @@ body:has(.service-page) .site-footer { margin-top: 20px; }
 @media print {
   .reveal-pending, .reveal-enter { opacity: 1; transform: none; animation: none; }
 }
+
+/* 講師頁：學員分享與服務清單 */
+.testimonial { margin: 0 0 28px; padding: 20px 28px; border-left: 4px solid #85e1ef; background: #f4f9fc; border-radius: 0 10px 10px 0; color: #2b2f56; }
+.testimonial p { margin: 0 0 12px; text-align: justify; }
+.testimonial footer { font-size: 14px; color: #666; }
+.teacher-services { margin: 0; padding-left: 1.4em; }
+.teacher-services li { margin-bottom: 12px; }
+.teacher-more { margin-top: 32px; text-align: center; }
