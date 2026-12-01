@@ -6,7 +6,7 @@ original_path: "/teacher-vivian"
 date: "2026-12-01T00:00:00"
 modified: "2026-12-01T00:00:00"
 status: "publish"
-description: "高曉瑩老師（Vivian 老師）是關係花園講師，帶領一對一催眠與一對一協談，並與林慧卿老師共同帶領工作坊。這一頁整理老師的介紹與帶領的課程、服務。"
+description: "高曉瑩老師（Vivian 老師）是關係花園講師，帶領一對一催眠、企業 1-1 教練與一對一協談，並與林慧卿老師共同帶領工作坊。這一頁整理老師的介紹與帶領的課程、服務。"
 presentation:
   layout: centered-service
   hero:
@@ -38,6 +38,7 @@ presentation:
 <h2 class="content-band-title">老師帶領的課程與服務</h2>
 <ul class="teacher-services">
 <li><a href="/one-on-one-hypnosis">一對一催眠</a>：由高曉瑩老師帶領，每次大約 1.5 小時，可實體或線上進行。</li>
+<li><a href="/one-on-one-corporate-coaching">企業 1-1 教練</a>：由高曉瑩老師帶領。</li>
 <li><a href="/negotiate-one-to-one">一對一協談</a>：可指定高曉瑩老師。</li>
 <li><a href="/archives/7182">主題整合 系統排列工作坊</a>：與林慧卿老師共同帶領。</li>
 <li>其他工作坊與最新場次，請見<a href="/events">課程行事曆</a>。</li>
