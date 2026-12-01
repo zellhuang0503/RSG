@@ -77,6 +77,8 @@ export const site = {
       href: '/about-2',
       children: [
         { label: '關於花園', href: '/about-2' },
+        { label: '林慧卿老師', href: '/teacher-lin' },
+        { label: '高曉瑩老師（Vivian 老師）', href: '/teacher-vivian' },
         { label: '20 週年─生命覺醒之花', href: '/relationship-gardne-20th' },
         { label: '學員怎麼說', href: '/share' },
       ],
