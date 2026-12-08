@@ -126,6 +126,9 @@ const tail = [
   '# ---- 萬用規則（必須在檔案最後）----',
   '# 舊 WordPress 圖片路徑：外部連結與 Google 圖片搜尋仍指向 /wp-content/uploads/…',
   '/wp-content/uploads/*  /media/:splat  301',
+  '# 舊 WordPress 部落格分頁與更早的舊站首頁（2026-12 Search Console 404 清理）',
+  '/page/*  /posts  301',
+  '/front/bin/*  /  301',
 ];
 const out = [base, '', '# ---- 以下由 scripts/import-export.mjs 依 content/urls.csv 的 new_path 產生 ----', ...generated, '', ...tail, ''].join('\n');
 fs.writeFileSync(path.join(root, 'public', '_redirects'), out);

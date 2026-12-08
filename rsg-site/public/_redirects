@@ -196,6 +196,11 @@
 /events/花園意識能量卡［i階］工作坊-3  /archives/7586  301
 /events/花園意識能量卡［i階］工作坊-4  /archives/7586  301
 
+# ---- 2026-12 Search Console 404 清理：舊 WordPress 網址（/events/*、/archives/* 的舊網址在 worker/legacy-redirects.mjs）----
+/課程行事曆/  /events  301
+/homepage.php  /  301
+/homepage.php/  /  301
+
 # ---- 以下由 scripts/import-export.mjs 依 content/urls.csv 的 new_path 產生 ----
 /課程行事曆  /events  301
 /3752-2  /  301
@@ -208,3 +213,6 @@
 # ---- 萬用規則（必須在檔案最後）----
 # 舊 WordPress 圖片路徑：外部連結與 Google 圖片搜尋仍指向 /wp-content/uploads/…
 /wp-content/uploads/*  /media/:splat  301
+# 舊 WordPress 部落格分頁與更早的舊站首頁（2026-12 Search Console 404 清理）
+/page/*  /posts  301
+/front/bin/*  /  301
