@@ -195,3 +195,8 @@
 /events/花園意識能量卡［i階］工作坊-2  /archives/7586  301
 /events/花園意識能量卡［i階］工作坊-3  /archives/7586  301
 /events/花園意識能量卡［i階］工作坊-4  /archives/7586  301
+
+# ---- 2026-12 Search Console 404 清理：舊 WordPress 網址（/events/*、/archives/* 的舊網址在 worker/legacy-redirects.mjs）----
+/課程行事曆/  /events  301
+/homepage.php  /  301
+/homepage.php/  /  301

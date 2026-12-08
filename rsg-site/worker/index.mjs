@@ -1,6 +1,7 @@
 import { CONSENT_VERSION, OFFICE_EMAIL, escapeHtml, validateRegistration, sessionStatus, upcomingSessions, mailPayload, renderRegistration, registrationCourseAtPath, mergeRegistrationEvents } from '../src/lib/registration.mjs';
 import { eventRange } from '../src/lib/calendar.mjs';
 import { handleFlora } from './flora.mjs';
+import { legacyRedirect } from './legacy-redirects.mjs';
 import { syncCalendarSheet, getSheetNotices, getSyncStatus } from './calendar-sheet.mjs';
 import seedSessions from '../src/data/registration-sessions.json' with { type: 'json' };
 
@@ -135,6 +136,15 @@ export default {
   async fetch(request,env,ctx) {
     const url=new URL(request.url), path=url.pathname.replace(/\/$/,'');
     try {
+      const legacy=legacyRedirect(url.pathname);
+      if (legacy) {
+        let to=legacy.to;
+        if (legacy.fallback) {
+          const probe=await env.ASSETS.fetch(new Request(new URL(to,url),{method:'HEAD'}));
+          if (probe.status>=400) to=legacy.fallback;
+        }
+        return Response.redirect(new URL(to,url).toString(),301);
+      }
       if (path.startsWith('/api/flora/')) return await handleFlora(request, env);
       if (path==='/api/registrations') return request.method==='POST' ? await submitRegistration(request,env,ctx) : fail('不支援此操作。',405);
       if (path==='/api/registration/sessions' && request.method==='GET') {
