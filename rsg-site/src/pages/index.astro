@@ -4,29 +4,37 @@ import Base from '../layouts/Base.astro';
 import NewsGallery from '../components/NewsGallery.astro';
 import { getHomePage } from '../lib/content';
 import { site } from '../site';
+import { isNewsActive } from '../lib/news.mjs';
+import { todayInTaipei } from '../lib/calendar.mjs';
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 // 首頁輪播：public/banners/ 裡的圖片依檔名排序自動成為輪播；
-// 可選的 content/banners.json 提供每張的文案 [{ file, title, subtitle, href }]
+// 可選的 content/banners.json 提供每張的文案 [{ file, title, subtitle, href, startDate }]
+// 有 startDate（開課第一天）的課程橫幅，跟最新消息海報同規則：開課滿三個月後的部署就不再顯示；
+// 分享縮圖固定用第一張非課程橫幅，避免課程下架後縮圖跟著變。
 const bannerDir = path.resolve('public/banners');
-const bannerFiles = fs.existsSync(bannerDir)
-  ? fs.readdirSync(bannerDir).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'zh-Hant', { numeric: true }))
-  : [];
 const captionFile = path.resolve('content/banners.json');
-const captions: { file: string; title?: string; subtitle?: string; href?: string }[] = fs.existsSync(captionFile) ? JSON.parse(fs.readFileSync(captionFile, 'utf8')) : [];
+const captions: { file: string; title?: string; subtitle?: string; href?: string; startDate?: string }[] = fs.existsSync(captionFile) ? JSON.parse(fs.readFileSync(captionFile, 'utf8')) : [];
+const today = todayInTaipei();
+const bannerFiles = fs.existsSync(bannerDir)
+  ? fs.readdirSync(bannerDir)
+      .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))
+      .filter((f) => isNewsActive(captions.find((x) => x.file === f) ?? {}, today))
+      .sort((a, b) => a.localeCompare(b, 'zh-Hant', { numeric: true }))
+  : [];
 const slides = bannerFiles.length
   ? bannerFiles.map((f) => {
       const c = captions.find((x) => x.file === f) ?? {};
-      return { src: `/banners/${encodeURIComponent(f)}`, title: c.title ?? site.heroTitle, subtitle: c.subtitle ?? site.heroSubtitle, href: c.href };
+      return { src: `/banners/${encodeURIComponent(f)}`, title: c.title ?? site.heroTitle, subtitle: c.subtitle ?? site.heroSubtitle, href: c.href, course: Boolean(c.startDate) };
     })
-  : [{ src: site.heroImage, title: site.heroTitle, subtitle: site.heroSubtitle, href: undefined }];
+  : [{ src: site.heroImage, title: site.heroTitle, subtitle: site.heroSubtitle, href: undefined, course: false }];
 
 const home = await getHomePage();
 const HomeContent = home ? (await render(home)).Content : null;
 ---
-<Base title={site.name} path="/" image={slides[0].src}>
+<Base title={site.name} path="/" image={(slides.find((sl) => !sl.course) ?? slides[0]).src}>
   {bannerFiles.length ? (
     <section class="hero slider banners" aria-roledescription="輪播" aria-label="首頁主視覺">
       {slides.map((sl, i) => (
