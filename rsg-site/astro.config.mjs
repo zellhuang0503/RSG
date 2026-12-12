@@ -14,7 +14,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(search|404)(\.html)?$/.test(page),
+      // 標籤頁設了 noindex（內容與分類頁重複），不能再放進 sitemap，
+      // 否則 Search Console 會回報「已提交的網址標示為 noindex」。
+      filter: (page) => !/\/(search|404)(\.html)?$/.test(page) && !/\/archives\/tag\//.test(page),
     }),
   ],
   vite: {

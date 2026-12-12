@@ -90,6 +90,24 @@ async function handleSubdir(request, env) {
 }
 
 async function handleSubdomain(request, env) {
+  const url = new URL(request.url);
+  const p = url.pathname;
+
+  // 舊連結誤帶子目錄前綴（ask.rsg.com.tw/ask/<slug>/），Search Console 回報為 404 → 301 到正確網址
+  if (p === "/ask" || p.startsWith("/ask/")) {
+    url.pathname = p.slice(4) || "/";
+    return Response.redirect(url.toString(), 301);
+  }
+
+  // robots.txt：讓搜尋引擎自己找到問答站 sitemap（原本只有 Cloudflare 的內容訊號註解，沒有 Sitemap 行）
+  if (p === "/robots.txt") {
+    const text = `User-agent: *\nAllow: /\n\nSitemap: ${url.origin}/sitemap.xml\n`;
+    return new Response(text, {
+      status: 200,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600", "x-rsg-edge": "robots" },
+    });
+  }
+
   const res = await env.ASSETS.fetch(request);
   return withHeaders(res, { "x-rsg-edge": "assets" });
 }
